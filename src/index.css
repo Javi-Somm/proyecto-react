@@ -142,12 +142,13 @@ nav ul{
   list-style-type: none;
 }
 
-main{
-  height: 700px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  align-items: center;
+main {
+    width: 100%;
+    min-height: 500px;
+    height: auto;
+    display: block;
+    padding: 2rem 1rem;
+    box-sizing: border-box;
 }
 
 footer{

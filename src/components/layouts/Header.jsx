@@ -5,7 +5,7 @@ function Header (){
     return(
         <header>
             <Link to= "/">
-                <h1>Antiguedades</h1>
+                <h1>Antigüedades</h1>
             </Link>
             <Nav/>
         </header>

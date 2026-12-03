@@ -1,15 +1,18 @@
 import { Link } from 'react-router-dom'
-import { useState } from 'react'
 import BotonCarrito from '../BotonCarrito'
 import style from './Item.module.css'
 
-function Item ({id, nombre, precio, imagen}){
-    
+function Item ({producto}){
+    const { id, nombre, precio, imagen } = producto
 
     return(
         <div className={style.contenedor}>
             <Link to={`/producto/${id}`}>
-                <img src= {imagen} alt= {nombre} width= "100px" />
+                <img
+                    src={imagen}
+                    alt={nombre}
+                    className={style.imagen}
+                />
             </Link>
 
             <Link to={`/producto/${id}`}>
@@ -18,7 +21,7 @@ function Item ({id, nombre, precio, imagen}){
 
             <h4>AR$ {precio}</h4>
 
-            <BotonCarrito/>
+            <BotonCarrito producto={producto}/>
         </div>
     )
 }

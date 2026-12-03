@@ -5,6 +5,11 @@
     font-size: 1.5rem;
 }
 
-.botonQuitar{
-    color:limegreen;
+.botonAgregado {
+    color: limegreen;
+}
+
+.botonAgregar:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
 }

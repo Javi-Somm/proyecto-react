@@ -1,84 +1,167 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import FormProducto from "./FormProducto"
+import { collection, addDoc, doc, updateDoc } from 'firebase/firestore'
+import { db } from "../../firebase/config"
 
-function FormProductoContainer(){
-    const [datosForm, setDatosForm] = useState({
-    nombre: "",
-    precio: "",
-    descripcion: "", 
+const estadoInicial = {
+  nombre: "",
+  precio: "",
+  stock: "",
+  categoria: "",
+  descripcion: "" 
+}
+
+const FormProductContainer = ({ productoAEditar, onProductoAgregado }) => {
+  const [datosForm, setDatosForm] = useState(estadoInicial)
+  const [imagen, setImagen] = useState(null)
+  const [cargando, setCargando] = useState(false)
+  const [errores, setErrores] = useState({})
+
+  useEffect(() => {
+    if (productoAEditar) {
+      setDatosForm(productoAEditar)
+    } else {
+      setDatosForm(estadoInicial)
+    }
+    setErrores({})
+  }, [productoAEditar])
+
+  const manejarCambio = (evento) => {
+    const { name, value } = evento.target
+    setDatosForm(prev => ({
+      ...prev,
+      [name]: value,
+    }))
+
+    if (errores[name]) {
+      setErrores(prev => ({ ...prev, [name]: null }))
+    }
+  }
+
+  const manejarCambioImagen = (evento) => {
+    const archivo = evento.target.files[0]
+    setImagen(archivo)
+    if (archivo && errores.imagen) {
+      setErrores(prev => ({ ...prev, imagen: null }))
+    }
+  }
+
+  const validarFormulario = () => {
+    const nuevosErrores = {};
+
+    if (!datosForm.nombre.trim()) {
+      nuevosErrores.nombre = "El nombre no puede quedar vacío."
+    }
+
+    if (!datosForm.precio) {
+      nuevosErrores.precio = "El precio no puede quedar vacío."
+    } else if (Number(datosForm.precio) <= 0) {
+      nuevosErrores.precio = "El precio debe ser mayor a 0."
+    }
+
+    if (datosForm.stock === "" || datosForm.stock === undefined) {
+      nuevosErrores.stock = "El stock no puede quedar vacío."
+    } else if (Number(datosForm.stock) < 0) {
+      nuevosErrores.stock = "El stock no puede ser un número negativo."
+    }
+
+    if (!datosForm.categoria) {
+      nuevosErrores.categoria = "Por favor selecciona una categoría."
+    }
+
+    if (!datosForm.descripcion.trim()) {
+      nuevosErrores.descripcion = "La descripción es requerida."
+    }
+
+    if (!productoAEditar && !imagen) {
+      nuevosErrores.imagen = "Debes seleccionar una imagen para el nuevo producto."
+    }
+
+    setErrores(nuevosErrores)
+    return Object.keys(nuevosErrores).length === 0
+  }
+
+  const subirImagenImgbb = async (file) => {
+    const apiKey = import.meta.env.VITE_IMGBB_API_KEY
+    const formData = new FormData()
+    formData.append("image", file)
+
+    const respuesta = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+      method: "POST",
+      body: formData,
     })
-    const [imagen, setImagen] = useState(null)
-    const [cargando, setCargando] = useState(false)
 
-    const manejarCambio = (evento) => {
-        const { name, value } = evento.target;
-        setDatosForm({
-            ...datosForm,
-            [name]: value,
-        })
-    }
+    const datos = await respuesta.json()
+    if (!datos.success) throw new Error("Error al subir la imagen")
+    return datos.data.url
+  };
 
-    const manejarCambioImagen = (evento) => {
-        setImagen(evento.target.files[0])
-    }
+  const manejarEnvio = async (evento) => {
+    evento.preventDefault()
 
-    const manejarEnvio = async (evento) => {
-        evento.preventDefault()
+    if (!validarFormulario()) return
 
-        if(!imagen){
-            alert("Por favor, selecciona una imagen para el producto.")
-            return
+    setCargando(true)
+
+    try {
+      let urlImagen = datosForm.imagen || "";
+
+      if (imagen) {
+        urlImagen = await subirImagenImgbb(imagen)
+      }
+
+      const datosAEnviar = {
+        ...datosForm,
+        precio: Number(datosForm.precio),
+        stock: Number(datosForm.stock),
+        categoria: datosForm.categoria.trim().toLowerCase(),
+        imagen: urlImagen
+      }
+
+      if (productoAEditar) {
+        const docRef = doc(db, "productos", productoAEditar.id)
+        await updateDoc(docRef, datosAEnviar)
+
+        alert("¡Producto actualizado con éxito!")
+
+        if (onProductoAgregado) {
+          onProductoAgregado({ id: productoAEditar.id, ...datosAEnviar }, true)
         }
 
-        setCargando(true)
+      } else {
+        const docRef = await addDoc(collection(db, "productos"), datosAEnviar)
 
-        const apiKey = "1386541f6c7316992f5b6c15c15367cc"
-        const formData = new FormData()
-        formData.append("image", imagen)
+        alert("¡Producto guardado con éxito!")
 
-        try{
-            console.log("Subiendo imagen a Imgbb...")
-            const respuestaImgbb = await fetch(
-                `https://api.imgbb.com/1/upload?key=${apiKey}`,
-                {
-                    method: "POST",
-                    body: formData,
-                },
-            )
-
-            const datosImgbb = await respuestaImgbb.json()
-            if(datosImgbb.success){
-                console.log("Imagen subida con éxito. URL:", datosImgbb.data.url)
-
-                const productoCompleto = {
-                    ...datosForm,
-                    urlImagen: datosImgbb.data.url,
-                }
-
-                console.log(
-                    "Enviando los siguientes datos COMPLETOS a la API:",
-                    productoCompleto,
-                )
-            }else{
-                throw new Error("La subida de la imagen a Imgbb falló.")
-            }
-        }catch(error){
-            console.error("Error en el proceso de envío:", error)
-            alert("Hubo un error al subir la imagen. Por favor, intentá de nuevo.")
-        }finally{
-            setCargando(false)
+        if (onProductoAgregado) {
+          onProductoAgregado({ id: docRef.id, ...datosAEnviar }, false)
         }
-    }
+      }
 
-    return (
-    <FormProducto
-      manejarCambio={manejarCambio}
-      manejarEnvio={manejarEnvio}
-      manejarCambioImagen={manejarCambioImagen}
-      datosForm={datosForm}
-      cargando={cargando}
-    />
+      setDatosForm(estadoInicial)
+      setImagen(null)
+
+    } catch (error) {
+      console.error("Error en el envío:", error)
+      alert("Hubo un error al procesar la operación.")
+    } finally {
+      setCargando(false)
+    }
+  }
+
+  return (
+    <div>
+      <FormProducto
+        manejarCambio={manejarCambio}
+        manejarEnvio={manejarEnvio}
+        manejarCambioImagen={manejarCambioImagen}
+        datosForm={datosForm}
+        cargando={cargando}
+        esEdicion={!!productoAEditar}
+        errores={errores}
+      />
+    </div>
   )
 }
 
-export default FormProductoContainer
+export default FormProductContainer

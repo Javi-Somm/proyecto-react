@@ -1,19 +1,31 @@
-import { useState } from 'react'
+import { useCarrito } from '../context/CarritoContext'
 import style from './BotonCarrito.module.css'
 
-function BotonCarrito(){
-    const [agregar, setAgregar] = useState(false)
+function BotonCarrito({producto}){
+    const { carrito, agregarACarrito } = useCarrito()
 
-    const agregado = () => {
-        setAgregar(!agregar)
+    const itemEnCarrito = carrito.find(
+        item => item.id === producto.id
+    )
+
+    const cantidad = itemEnCarrito ? itemEnCarrito.cantidad : 0
+
+    const limiteAlcanzado = cantidad >= producto.stock
+
+    const agregado = cantidad > 0
+
+    const manejarAgregar = () => {
+        agregarACarrito({ producto })
     }
 
-    return(
+    return (
         <button
-            onClick={agregado}
-            className={`${style.botonAgregar} ${agregar ? style.botonQuitar : ''}`}
+            onClick={manejarAgregar}
+            disabled={limiteAlcanzado || producto.stock <= 0}
+            className={`${style.botonAgregar} ${agregado ? style.botonAgregado : ''}`}
+            title={limiteAlcanzado ? 'Stock máximo alcanzado' : 'Agregar al carrito'}
         >
-            <i class="fa-solid fa-cart-shopping"></i>
+            <i className="fa-solid fa-cart-shopping"></i>
         </button>
     )
 }
