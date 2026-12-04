@@ -1,106 +1,258 @@
 # CRÉDITOS DE IMÁGENES
 
 Las imágenes utilizadas en este proyecto fueron obtenidas de Wikimedia Commons.
-Se respetan las licencias indicadas en cada archivo original.
+Se respetan las licencias y condiciones de atribución indicadas en cada archivo original.
 
-1. MÁQUINA DE ESCRIBIR REMINGTON
+## 1. MÁQUINA DE ESCRIBIR REMINGTON
 
----
-
-Archivo: Remington No. 1 typewriter
+Archivo original: Remington No. 1 typewriter
 
 Autor: Daderot
 
-Licencia: CC0 (dominio público)
+Licencia: CC0 (dominio público).
 
 Fuente:
 https://commons.wikimedia.org/wiki/File:Remington_No._1_typewriter,_made_by_Remington_%26_Songs,_Ilion,_NY,_1873-1878,_the_first_Sholes_%26_Glidden_model_typewriter_made_by_Remington_-_Wisconsin_Historical_Museum_-_DSC02802.JPG
 
-2. TELÉFONO DE BAQUELITA
+## 2. TELÉFONO DE BAQUELITA
 
----
-
-Archivo: Ericsson 1950s bakelite telephone
+Archivo original: Ericsson 1950s bakelite telephone
 
 Autor: ChristosV
 
-Licencia: CC BY-SA 3.0
+Licencia: CC BY-SA 3.0.
 
 Fuente:
 https://commons.wikimedia.org/wiki/File:Ericsson_1950s_bakelite_telephone.jpg
 
-3. RELOJ DE BOLSILLO
+## 3. RELOJ DE BOLSILLO
 
----
-
-Archivo: Antique pocket watch
+Archivo original: Antique pocket watch
 
 Autor: Joe Haupt
 
-Licencia: CC BY 2.0
+Licencia: CC BY 2.0.
 
 Fuente:
 https://commons.wikimedia.org/wiki/File:Antique_pocket_watch_(2800165870).jpg
 
-4. CÁMARA FOTOGRÁFICA ANTIGUA
+## 4. CÁMARA FOTOGRÁFICA ANTIGUA
 
----
-
-Archivo: Antique Photo camera
+Archivo original: Antique Photo camera
 
 Autor: Daderot
 
-Licencia: CC BY-SA 4.0
+Licencia: CC BY-SA 4.0.
 
 Fuente:
 https://commons.wikimedia.org/wiki/File:PM_110124_E_Antique_Photo_camera.jpg
 
-5. GRAMÓFONO
+## 5. GRAMÓFONO
 
----
+Archivo original: Gramophone
 
-Archivo: Gramophone
-
-Licencia: CC BY-SA 4.0
+Licencia: CC BY-SA 4.0.
 
 Fuente:
 https://commons.wikimedia.org/wiki/File:Gramophone_-_%E0%B4%97%E0%B5%8D%E0%B4%B0%E0%B4%BE%E0%B4%AE%E0%B4%AB%E0%B5%8B%E0%B5%BA_01.JPG
 
-6. LÁMPARA DE ESCRITORIO VINTAGE
+## 6. LÁMPARA DE ESCRITORIO VINTAGE
 
----
+Archivo original: Retro desk lamp
 
-Archivo: Retro desk lamp
-
-Licencia: CC0 (dominio público)
+Licencia: CC0 (dominio público).
 
 Fuente:
 https://commons.wikimedia.org/wiki/File:Retro_desk_lamp.jpg
 
-7. BRÚJULA NÁUTICA ANTIGUA
+## 7. BRÚJULA NÁUTICA ANTIGUA
 
----
+Archivo original: Antique British naval compass
 
-Archivo: Antique British naval compass
-
-Licencia: Creative Commons
+Licencia: Creative Commons.
 
 Fuente:
 https://commons.wikimedia.org/wiki/File:Antique_British_naval_compass.jpg
 
-8. RADIO DE VÁLVULAS
+## 8. RADIO DE VÁLVULAS
 
----
+Archivo original: 1950 VHF Valve radio
 
-Archivo: 1950 VHF Valve radio
-
-Licencia: CC BY 2.0
+Licencia: CC BY 2.0.
 
 Fuente:
 https://commons.wikimedia.org/wiki/File:1950_VHF_Valve_radio_(8325546601).jpg
 
+## 9. JUEGO DE TAZA Y PLATO DE PORCELANA
+
+Archivo utilizado en el proyecto: Teacup_with_a_saucer.webp
+
+Archivo original: Teacup with a saucer.jpg
+
+Autores de la fotografía: Anna Olchawska y Karol Kowalik.
+
+Objeto: Decoración atribuida a Johann Gregor Höroldt, Meissen, circa 1730.
+
+Licencia: CC0 1.0 Universal Public Domain Dedication.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Teacup_with_a_saucer.jpg
+
+## 10. SOPERA ANTIGUA DE PORCELANA
+
+Archivo utilizado en el proyecto: sopera-porcelana.webp
+
+Archivo original: Tureen with lid.jpg
+
+Autor de la fotografía: Jacek Świderski.
+
+Objeto: Anónimo, porcelana de Meissen, 1735.
+
+Licencia: CC0 1.0 Universal Public Domain Dedication.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Tureen_with_lid.jpg
+
+## 11. COLECCIÓN DE PLATOS DE PORCELANA
+
+Archivo utilizado en el proyecto: platos-porcelana.webp
+
+Archivo original: Porcelain dishes and plates.jpg
+
+Autor: Adoscam.
+
+Licencia: CC BY-SA 4.0.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Porcelain_dishes_and_plates.jpg
+
+## 12. DECANTADOR DE VIDRIO ANTIGUO
+
+Archivo utilizado en el proyecto: decantador-vidrio.webp
+
+Archivo original: Antique glass decanter.jpg
+
+Autor: Alphajolt.
+
+Licencia: CC BY-SA 4.0.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Antique_glass_decanter.jpg
+
+## 13. COPA DE CRISTAL TALLADO
+
+Archivo utilizado en el proyecto: copa-cristal.webp
+
+Archivo original: Goblet, ca. 1900–10 (CH 18706763).jpg
+
+Fabricante del objeto: Riedel Crystal.
+
+Fuente fotográfica: Cooper Hewitt, Smithsonian Design Museum.
+
+Licencia: Dominio público (Public Domain Mark 1.0).
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Goblet,_ca._1900%E2%80%9310_(CH_18706763).jpg
+
+## 14. VASO DE CRISTAL CLÁSICO
+
+Archivo utilizado en el proyecto: vaso-cristal.webp
+
+Archivo original: Crystal glass.jpg
+
+Autor: Paolo Neo.
+
+Licencia: Dominio público.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Crystal_glass.jpg
+
+## 15. SILLA THONET DE MADERA CURVADA
+
+Archivo utilizado en el proyecto: sillas-thonet.webp
+
+Archivo original: Thonet chairs.jpg
+
+Autor: Warburg.
+
+Licencia: CC BY-SA 3.0.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Thonet_chairs.jpg
+
+## 16. SILLÓN THONET DE RESPALDO CURVO
+
+Archivo utilizado en el proyecto: sillon-thonet.webp
+
+Archivo original: Chair (AM 5758-1).jpg
+
+Fabricante del objeto: Michael Thonet / Thonet.
+
+Fuente fotográfica: Auckland Museum.
+
+Licencia: CC BY 4.0.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Chair_(AM_5758-1).jpg
+
+## 17. ESCRITORIO ANTIGUO CON PERSIANA
+
+Archivo utilizado en el proyecto: escritorio-antiguo.webp
+
+Archivo original: Writing desk.jpg
+
+Autor: Dvortygirl.
+
+Licencia: CC BY-SA 3.0.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Writing_desk.jpg
+
+## 18. JUEGO DE CUBIERTOS PLATEADOS
+
+Archivo utilizado en el proyecto: cubiertos-plateados.webp
+
+Archivo original: ForkForkSpoon.jpg
+
+Autor: Jonathunder.
+
+Licencia: CC BY-SA 3.0.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:ForkForkSpoon.jpg
+
+## 19. PAREJA DE CUBIERTOS DE PLATA
+
+Archivo utilizado en el proyecto: pareja-cubiertos-plata.webp
+
+Archivo original: Silver spoon and fork MET DP223161.jpg
+
+Fuente: Metropolitan Museum of Art.
+
+Licencia: CC0 1.0 Universal Public Domain Dedication.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Silver_spoon_and_fork_MET_DP223161.jpg
+
+## 20. CUCHARA DE SERVIR DE PLATA
+
+Archivo utilizado en el proyecto: cuchara-servir-plata.webp
+
+Archivo original: Serving Spoon MET 98325.jpg
+
+Creadores del objeto: Joel Sayre y John Sayre.
+
+Fuente: Metropolitan Museum of Art.
+
+Licencia: CC0 1.0 Universal Public Domain Dedication.
+
+Fuente:
+https://commons.wikimedia.org/wiki/File:Serving_Spoon_MET_98325.jpg
+
+---
+
 ## NOTA
 
-Las imágenes se utilizan únicamente como material visual para un proyecto
-educativo de React. Las condiciones de reutilización y atribución corresponden
-a las licencias indicadas en las páginas originales de Wikimedia Commons.
+Las imágenes se utilizan como material visual para un proyecto educativo de React. Las condiciones de reutilización, atribución y distribución corresponden a las licencias indicadas en las páginas originales de Wikimedia Commons.
+
+Los archivos de imagen utilizados en el proyecto fueron optimizados y convertidos al formato WebP cuando correspondía. Se conserva la referencia al archivo original para identificar su procedencia.
