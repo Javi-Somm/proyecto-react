@@ -8,25 +8,6 @@ function Directorio () {
     const [error, setError] = useState(null)
     const [cargando, setCargando] = useState(true)
 
-    // useEffect(() => {
-    //     fetch('/datos/nosotros.json')
-    //         .then((respuesta) => {
-    //             if(!respuesta.ok) {
-    //                 throw new Error('No se pudo cargar la informacion de nosotros.')
-    //             }
-    //             return respuesta.json()
-    //         })
-    //         .then((datos) => {
-    //             setPersonas(datos)
-    //         })
-    //         .catch((error) => {
-    //             setError(error.message)
-    //         })
-    //         .finally(() => {
-    //             setCargando(false)
-    //         })
-    // }, [])
-
     useEffect(() => {
         const obtenerPersonas = async () => {
             try {

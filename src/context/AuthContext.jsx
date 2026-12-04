@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useState, useContext, useEffect } from "react"
 import { db } from '../firebase/config'
 import {doc, getDoc} from "firebase/firestore"
@@ -8,6 +9,8 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "firebase/auth"
+
+const auth = getAuth()
 
 export const AuthContext = createContext()
 
@@ -21,7 +24,6 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
-  const auth = getAuth()
   
   const signup = (email, password) => {
     return createUserWithEmailAndPassword(auth, email, password)

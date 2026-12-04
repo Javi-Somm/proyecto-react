@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import FormProducto from "./FormProducto"
 import { collection, addDoc, doc, updateDoc } from 'firebase/firestore'
 import { db } from "../../firebase/config"
@@ -12,19 +12,15 @@ const estadoInicial = {
 }
 
 const FormProductContainer = ({ productoAEditar, onProductoAgregado }) => {
-  const [datosForm, setDatosForm] = useState(estadoInicial)
+  const [datosForm, setDatosForm] = useState(() =>
+    productoAEditar
+      ? { ...estadoInicial, ...productoAEditar }
+      : { ...estadoInicial }
+  )
+
   const [imagen, setImagen] = useState(null)
   const [cargando, setCargando] = useState(false)
   const [errores, setErrores] = useState({})
-
-  useEffect(() => {
-    if (productoAEditar) {
-      setDatosForm(productoAEditar)
-    } else {
-      setDatosForm(estadoInicial)
-    }
-    setErrores({})
-  }, [productoAEditar])
 
   const manejarCambio = (evento) => {
     const { name, value } = evento.target
@@ -114,7 +110,7 @@ const FormProductContainer = ({ productoAEditar, onProductoAgregado }) => {
         ...datosForm,
         precio: Number(datosForm.precio),
         stock: Number(datosForm.stock),
-        categoria: datosForm.categoria.trim().toLowerCase(),
+        categoria: datosForm.categoria.trim(),
         imagen: urlImagen
       }
 

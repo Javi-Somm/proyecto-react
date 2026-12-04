@@ -5,7 +5,8 @@
     "descripcion": "Máquina de escribir mecánica de estilo clásico, con cuerpo metálico y teclas originales. Una pieza representativa de los escritorios de mediados del siglo XX.",
     "precio": 85000,
     "imagen": "/img/maquina-escribir.webp",
-    "stock": 1
+    "stock": 1,
+    "categoria": "Coleccionismo"
   },
   {
     "id": 2,
@@ -13,7 +14,8 @@
     "descripcion": "Teléfono antiguo de baquelita negra con auricular clásico y disco de marcación. Ideal como pieza decorativa para una colección vintage.",
     "precio": 62000,
     "imagen": "/img/telefono-baquelita.webp",
-    "stock": 1
+    "stock": 1,
+    "categoria": "Coleccionismo"
   },
   {
     "id": 3,
@@ -21,7 +23,8 @@
     "descripcion": "Reloj de bolsillo de cuerda manual con caja metálica y esfera de estilo tradicional. Una pieza elegante inspirada en la relojería de principios del siglo XX.",
     "precio": 115000,
     "imagen": "/img/reloj-bolsillo.webp",
-    "stock": 1
+    "stock": 1,
+    "categoria": "Coleccionismo"
   },
   {
     "id": 4,
@@ -29,7 +32,8 @@
     "descripcion": "Cámara fotográfica analógica de formato clásico, con cuerpo compacto y acabado en tonos oscuros. Una pieza característica de la fotografía del siglo pasado.",
     "precio": 98000,
     "imagen": "/img/camara-kodak.webp",
-    "stock": 1
+    "stock": 1,
+    "categoria": "Coleccionismo"
   },
   {
     "id": 5,
@@ -37,7 +41,8 @@
     "descripcion": "Gramófono decorativo de estilo antiguo con bocina metálica y mecanismo de reproducción tradicional. Ideal para coleccionistas y amantes de la música clásica.",
     "precio": 175000,
     "imagen": "/img/gramofono.webp",
-    "stock": 1
+    "stock": 1,
+    "categoria": "Coleccionismo"
   },
   {
     "id": 6,
@@ -45,7 +50,8 @@
     "descripcion": "Lámpara de escritorio de diseño clásico con estructura metálica y pantalla orientable. Una pieza decorativa inspirada en mobiliario de oficinas antiguas.",
     "precio": 73000,
     "imagen": "/img/lampara-vintage.webp",
-    "stock": 1
+    "stock": 1,
+    "categoria": "Decoración"
   },
   {
     "id": 7,
@@ -53,7 +59,8 @@
     "descripcion": "Brújula de navegación de estilo náutico, presentada en una caja metálica de aspecto envejecido. Una pieza decorativa inspirada en los instrumentos utilizados por antiguos navegantes.",
     "precio": 69000,
     "imagen": "/img/brujula-nautica.webp",
-    "stock": 1
+    "stock": 1,
+    "categoria": "Decoración"
   },
   {
     "id": 8,
@@ -61,6 +68,115 @@
     "descripcion": "Radio de sobremesa de estilo clásico con gabinete de madera y controles frontales. Una pieza que recrea la estética de los antiguos aparatos de radio domésticos.",
     "precio": 132000,
     "imagen": "/img/radio-valvulas.webp",
-    "stock": 1
+    "stock": 1,
+    "categoria": "Decoración"
+  },
+  {
+    "id": 9,
+    "nombre": "Juego de taza y plato de porcelana",
+    "descripcion": "Taza de porcelana de estilo clásico acompañada por su plato a juego, con decoración delicada inspirada en la antigua manufactura europea.",
+    "precio": 42000,
+    "imagen": "/img/teacup-with-a-saucer.webp",
+    "stock": 2,
+    "categoria": "Vajilla"
+  },
+  {
+    "id": 10,
+    "nombre": "Sopera antigua de porcelana",
+    "descripcion": "Sopera de porcelana con tapa y terminaciones ornamentales, inspirada en las piezas tradicionales de las mesas elegantes.",
+    "precio": 95000,
+    "imagen": "/img/sopera-porcelana.webp",
+    "stock": 1,
+    "categoria": "Vajilla"
+  },
+  {
+    "id": 11,
+    "nombre": "Colección de platos de porcelana",
+    "descripcion": "Conjunto decorativo de platos de porcelana de diferentes tamaños, ideal para una colección o para exhibición.",
+    "precio": 78000,
+    "imagen": "/img/platos-porcelana.webp",
+    "stock": 1,
+    "categoria": "Vajilla"
+  },
+  {
+    "id": 12,
+    "nombre": "Decantador de vidrio antiguo",
+    "descripcion": "Decantador de vidrio transparente de silueta clásica, una pieza elegante para complementar una cristalería antigua.",
+    "precio": 58000,
+    "imagen": "/img/decantador-vidrio.webp",
+    "stock": 1,
+    "categoria": "Cristalería"
+  },
+  {
+    "id": 13,
+    "nombre": "Copa de cristal tallado",
+    "descripcion": "Copa de cristal con decoración grabada y detalles ornamentales, inspirada en la cristalería de principios del siglo XX.",
+    "precio": 46000,
+    "imagen": "/img/copa-cristal.webp",
+    "stock": 2,
+    "categoria": "Cristalería"
+  },
+  {
+    "id": 14,
+    "nombre": "Vaso de cristal clásico",
+    "descripcion": "Vaso de cristal transparente de diseño tradicional, ideal para completar una colección de cristalería.",
+    "precio": 32000,
+    "imagen": "/img/vaso-cristal.webp",
+    "stock": 3,
+    "categoria": "Cristalería"
+  },
+  {
+    "id": 15,
+    "nombre": "Silla Thonet de madera curvada",
+    "descripcion": "Silla de madera curvada de inspiración vienesa, con una estética clásica característica del mobiliario Thonet.",
+    "precio": 185000,
+    "imagen": "/img/sillas-thonet.webp",
+    "stock": 4,
+    "categoria": "Muebles"
+  },
+  {
+    "id": 16,
+    "nombre": "Sillón Thonet de respaldo curvo",
+    "descripcion": "Sillón de madera curvada con respaldo ornamentado, inspirado en los diseños clásicos de Michael Thonet.",
+    "precio": 165000,
+    "imagen": "/img/sillon-thonet.webp",
+    "stock": 1,
+    "categoria": "Muebles"
+  },
+  {
+    "id": 17,
+    "nombre": "Escritorio antiguo con persiana",
+    "descripcion": "Escritorio antiguo de madera con cubierta enrollable y compartimentos interiores, inspirado en los muebles de oficina tradicionales.",
+    "precio": 320000,
+    "imagen": "/img/escritorio-antiguo.webp",
+    "stock": 1,
+    "categoria": "Muebles"
+  },
+  {
+    "id": 18,
+    "nombre": "Juego de cubiertos plateados",
+    "descripcion": "Juego de cubiertos de estilo tradicional compuesto por tenedor y cuchara, con acabado plateado y diseño clásico.",
+    "precio": 68000,
+    "imagen": "/img/cubiertos-plateados.webp",
+    "stock": 1,
+    "categoria": "Cubertería"
+  },
+  {
+    "id": 19,
+    "nombre": "Pareja de cubiertos de plata",
+    "descripcion": "Pareja de cubiertos de plata de diseño antiguo, inspirada en piezas históricas de mesa.",
+    "precio": 85000,
+    "imagen": "/img/pareja-cubiertos-plata.webp",
+    "stock": 2,
+    "categoria": "Cubertería"
+  },
+  {
+    "id": 20,
+    "nombre": "Cuchara de servir de plata",
+    "descripcion": "Cuchara de servir de plata con diseño clásico, inspirada en la platería estadounidense de fines del siglo XVIII.",
+    "precio": 52000,
+    "imagen": "/img/cuchara-servir-plata.webp",
+    "stock": 1,
+    "categoria": "Cubertería"
   }
 ]

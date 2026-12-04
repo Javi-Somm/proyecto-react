@@ -1,0 +1,115 @@
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 600px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 4rem 5rem;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 12px;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(25, 16, 10, 0.88) 0%,
+            rgba(25, 16, 10, 0.65) 45%,
+            rgba(25, 16, 10, 0.05) 100%
+        ),
+        url('/img/hero-antiguedades.png');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.contenidoHero {
+    position: relative;
+    max-width: 620px;
+    color: #f8edda;
+}
+
+.detalle {
+    display: block;
+    margin-bottom: 1.2rem;
+    color: #d8a45e;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.contenidoHero h1 {
+    margin: 0 0 1.2rem;
+    font-family: Georgia, serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+}
+
+.subtitulo {
+    margin-bottom: 1rem;
+    font-family: Georgia, serif;
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-style: italic;
+}
+
+.descripcion {
+    max-width: 480px;
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem 1.7rem;
+    border-radius: 40px;
+    background-color: #bd681e;
+    color: #fff8ed;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.boton:hover {
+    background-color: #d17a2c;
+    transform: translateY(-3px);
+}
+
+.boton span {
+    font-size: 1.3rem;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 500px;
+        padding: 2rem;
+        background-position: 58% center;
+    }
+
+    .contenidoHero {
+        max-width: 100%;
+    }
+
+    .descripcion {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 460px;
+        padding: 1.5rem;
+        background-position: 60% center;
+    }
+
+    .contenidoHero h1 {
+        font-size: 2.4rem;
+    }
+
+    .detalle {
+        font-size: 0.75rem;
+    }
+}

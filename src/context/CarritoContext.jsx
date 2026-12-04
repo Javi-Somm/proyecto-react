@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useState, useContext, createContext } from 'react'
 
 export const CarritoContext = createContext()

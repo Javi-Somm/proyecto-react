@@ -9,6 +9,7 @@ import Registro from "./pages/Registro";
 import RutaProtegida from "./components/RutaProtegida"
 import Panel from "./pages/Panel";
 import Carrito from "./pages/Carrito"
+import Inicio from './pages/Inicio'
 
 function App() {
 
@@ -16,7 +17,7 @@ function App() {
     <>
       <Routes>
         <Route element={<Layout />}>
-          <Route path='/' element={<h1>Inicio</h1>}/>
+          <Route path='/' element={<Inicio/>}/>
           <Route path='/carrito' element={<Carrito/>}/>
           <Route path='/productos' element={<ItemListContainer/>}/>
           <Route path="/producto/:id" element={<DetalleProducto/>}/>

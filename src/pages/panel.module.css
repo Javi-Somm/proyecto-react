@@ -2,8 +2,8 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 2rem 1rem;
-  color: #111;
-  background-color: #fff;
+  color: var(--color-black);
+  background-color: var(--color-antiquewhite);
 }
 
 .title {
@@ -26,9 +26,9 @@
 }
 
 .btnPrimary {
-  background-color: #000;
-  color: #fff;
-  border: 1px solid #000;
+  background-color: var(--color-chocolate);
+  color: var(--color-black);
+  border: 1px solid var(--color-black);
   padding: 0.6rem 1.2rem;
   font-size: 0.875rem;
   font-weight: 500;
@@ -44,11 +44,11 @@
   opacity: 0.85;
 }
 
-/* Tabla de Productos */
 .tableContainer {
   overflow-x: auto;
-  border: 1px solid #eaeaea;
+  border: 1px solid var(--color-black);
   border-radius: 6px;
+  background-color: var(--color-beige);
 }
 
 .table {
@@ -59,16 +59,16 @@
 }
 
 .table th {
-  background-color: #fafafa;
+  background-color: var(--color-chocolate);
   padding: 0.85rem 1rem;
   font-weight: 600;
-  color: #444;
-  border-bottom: 1px solid #eaeaea;
+  color: var(--color-black);
+  border-bottom: 1px solid var(--color-black);
 }
 
 .table td {
   padding: 0.85rem 1rem;
-  border-bottom: 1px solid #eaeaea;
+  border-bottom: 1px solid var(--color-saddlebrown);
   vertical-align: middle;
 }
 
@@ -81,14 +81,13 @@
   height: 48px;
   object-fit: cover;
   border-radius: 4px;
-  border: 1px solid #eee;
+  border: 1px solid var(--color-black);
 }
 
-/* Botones Secundarios */
 .btnOutline {
   background: transparent;
-  border: 1px solid #ccc;
-  color: #111;
+  border: 1px solid var(--color-saddlebrown);
+  color: var(--color-black);
   padding: 0.4rem 0.8rem;
   font-size: 0.8rem;
   border-radius: 4px;
@@ -98,13 +97,14 @@
 }
 
 .btnOutline:hover {
-  border-color: #000;
+  background-color: var(--color-chocolate);
+  border-color: var(--color-black);
 }
 
 .btnDanger {
   background: transparent;
-  border: 1px solid #e53e3e;
-  color: #e53e3e;
+  border: 1px solid var(--color-saddlebrown);
+  color: var(--color-saddlebrown);
   padding: 0.4rem 0.8rem;
   font-size: 0.8rem;
   border-radius: 4px;
@@ -113,18 +113,17 @@
 }
 
 .btnDanger:hover {
-  background-color: #e53e3e;
-  color: #fff;
+  background-color: var(--color-saddlebrown);
+  color: var(--color-beige);
 }
 
-/* Modal Overlay & Card */
 .modalOverlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgba(0, 0, 0, 0.55);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -133,15 +132,16 @@
 }
 
 .modalContent {
-  background-color: #fff;
+  background-color: var(--color-beige);
   padding: 2rem;
+  border: 1px solid var(--color-black);
   border-radius: 8px;
   width: 90%;
   max-width: 550px;
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
 .modalHeader {
@@ -156,28 +156,28 @@
   border: none;
   font-size: 1.25rem;
   cursor: pointer;
-  color: #666;
+  color: var(--color-saddlebrown);
 }
 
 .btnClose:hover {
-  color: #000;
+  color: var(--color-black);
 }
 
 .emptyText {
   text-align: center;
   padding: 3rem;
-  color: #777;
+  color: var(--color-saddlebrown);
   font-size: 0.9rem;
 }
 
-/* Toast Notification */
 .toast {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background-color: #111;
-  color: #fff;
+  background-color: var(--color-chocolate);
+  color: var(--color-black);
   padding: 12px 20px;
+  border: 1px solid var(--color-black);
   border-radius: 6px;
   font-size: 0.9rem;
   font-weight: 500;
@@ -186,7 +186,7 @@
   align-items: center;
   gap: 8px;
   z-index: 2000;
-  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: slideIn 0.3s cubic-bezier(0.16, 0.3, 1, 1);
 }
 
 @keyframes slideIn {
