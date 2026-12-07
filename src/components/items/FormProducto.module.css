@@ -1,0 +1,131 @@
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.grupoCampo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.grupoCampo label {
+    font-weight: bold;
+    color: var(--color-black);
+}
+
+.grupoCampo input,
+.grupoCampo select,
+.grupoCampo textarea {
+    width: 100%;
+    padding: 0.75rem;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--color-black);
+    border-radius: 5px;
+
+    background-color: white;
+    color: var(--color-black);
+
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.grupoCampo textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+}
+
+.grupoCampo input:focus,
+.grupoCampo select:focus,
+.grupoCampo textarea:focus {
+    outline: 2px solid var(--color-chocolate);
+    outline-offset: 2px;
+}
+
+.inputArchivo {
+    padding: 0.6rem !important;
+}
+
+.inputArchivo::file-selector-button {
+    padding: 0.5rem 0.75rem;
+    margin-right: 0.75rem;
+
+    border: none;
+    border-radius: 4px;
+
+    background-color: var(--color-chocolate);
+    color: white;
+
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.inputArchivo::file-selector-button:hover {
+    background-color: var(--color-saddlebrown);
+}
+
+.error {
+    color: #8b0000;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.vistaPrevia {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.vistaPrevia span {
+    font-weight: bold;
+}
+
+.vistaPrevia img {
+    width: 100%;
+    max-width: 220px;
+    max-height: 180px;
+
+    object-fit: contain;
+
+    padding: 0.5rem;
+    box-sizing: border-box;
+
+    background-color: var(--color-beige);
+    border: 1px solid var(--color-chocolate);
+    border-radius: 6px;
+}
+
+.botonGuardar {
+    width: 100%;
+    padding: 0.85rem;
+
+    box-sizing: border-box;
+
+    border: none;
+    border-radius: 5px;
+
+    background-color: var(--color-chocolate);
+    color: white;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.botonGuardar:hover:not(:disabled) {
+    background-color: var(--color-saddlebrown);
+}
+
+.botonGuardar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

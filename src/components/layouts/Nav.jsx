@@ -73,19 +73,26 @@ function Nav (){
                     </ul>
                 </li>
                 <li>
-                    <form onSubmit={(evento) => evento.preventDefault()}>
+                    <form
+                        className={styles.buscador}
+                        onSubmit={(evento) => evento.preventDefault()}
+                    >
                         <input
                             type="text"
+                            className={styles.inputBusqueda}
                             placeholder="Buscar productos..."
                             value={busqueda}
                             onChange={manejarCambio}
                         />
+
                         {busqueda && (
                             <button
                                 type="button"
+                                className={styles.botonLimpiar}
                                 onClick={() => setBusqueda("")}
+                                aria-label="Limpiar búsqueda"
                             >
-                            ✕
+                                ✕
                             </button>
                         )}
                     </form>
@@ -96,25 +103,28 @@ function Nav (){
                     </Link>
                 </li>
                 <li>
-                    <ul>
+                    <div className={styles.usuario}>
                         {user ? (
                             <>
                                 {user.rol === "admin" && (
-                                    <li>
-                                        <Link to="/panel">
-                                            Panel
-                                        </Link>
-                                    </li>
+                                    <Link to="/panel">
+                                        Panel
+                                    </Link>
                                 )}
+
                                 <span>¡Hola, {user.email}!</span>
-                                <button onClick={logout}>Cerrar Sesión</button>
+
+                                <button
+                                    className={styles.botonLogout}
+                                    onClick={logout}
+                                >
+                                    Cerrar Sesión
+                                </button>
                             </>
                         ) : (
-                            <li>
-                                <Link to="/login">Login</Link>
-                            </li>
+                            <Link to="/login">Login</Link>
                         )}
-                    </ul>
+                    </div>
                 </li>
             </ul>
         </nav>

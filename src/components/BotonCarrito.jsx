@@ -1,7 +1,8 @@
 import { useCarrito } from '../context/CarritoContext'
+import { FaShoppingCart } from 'react-icons/fa'
 import style from './BotonCarrito.module.css'
 
-function BotonCarrito({producto}){
+function BotonCarrito({ producto, grande = false }) {
     const { carrito, agregarACarrito } = useCarrito()
 
     const itemEnCarrito = carrito.find(
@@ -22,10 +23,11 @@ function BotonCarrito({producto}){
         <button
             onClick={manejarAgregar}
             disabled={limiteAlcanzado || producto.stock <= 0}
-            className={`${style.botonAgregar} ${agregado ? style.botonAgregado : ''}`}
+            className={`${style.botonAgregar} ${grande ? style.botonGrande : ''} ${agregado ? style.botonAgregado : ''}`}
             title={limiteAlcanzado ? 'Stock máximo alcanzado' : 'Agregar al carrito'}
+            aria-label={limiteAlcanzado ? 'Stock máximo alcanzado' : 'Agregar al carrito'}
         >
-            <i className="fa-solid fa-cart-shopping"></i>
+            <FaShoppingCart />
         </button>
     )
 }

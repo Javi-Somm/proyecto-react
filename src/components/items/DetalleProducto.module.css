@@ -1,0 +1,133 @@
+
+.paginaDetalle {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    color: var(--color-chocolate);
+    font-weight: bold;
+}
+
+.volver:hover {
+    color: var(--color-saddlebrown);
+}
+
+.contenedorDetalle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+
+    padding: 2rem;
+    background-color: var(--color-beige);
+    border: 2px solid var(--color-black);
+    border-radius: 15px;
+}
+
+.contenedorImagen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 350px;
+    padding: 1rem;
+
+    background-color: var(--color-beige);
+    border-radius: 10px;
+}
+
+.imagen {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+}
+
+.infoProducto {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.infoProducto h1 {
+    font-size: 1.8rem;
+    color: var(--color-black);
+}
+
+.precio {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--color-chocolate);
+}
+
+.separador {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-chocolate);
+    opacity: 0.5;
+}
+
+.infoProducto h3 {
+    font-size: 1.2rem;
+}
+
+.descripcion {
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.acciones {
+    margin-top: 1rem;
+}
+
+.mensajeEstado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .contenedorDetalle {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .contenedorImagen {
+        min-height: 250px;
+    }
+
+    .imagen {
+        max-height: 300px;
+    }
+
+    .infoProducto h1 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contenedorDetalle {
+        padding: 1rem;
+    }
+
+    .contenedorImagen {
+        min-height: 200px;
+    }
+
+    .infoProducto h1 {
+        font-size: 1.3rem;
+    }
+
+    .precio {
+        font-size: 1.4rem;
+    }
+}

@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { doc, getDoc } from 'firebase/firestore'
+import { FaArrowLeft } from 'react-icons/fa'
 import { db } from '../../firebase/config'
 import BotonCarrito from '../BotonCarrito'
+import style from './DetalleProducto.module.css'
 
 function DetalleProducto(){
     const { id } = useParams()
@@ -12,47 +14,86 @@ function DetalleProducto(){
 
     useEffect(() => {
         const obtenerProducto = async () => {
-        setCargando(true)
-        try {
-            const docRef = doc(db, "productos", id)
-            const docSnap = await getDoc(docRef)
+            setCargando(true)
+            setError(null)
 
-            if (docSnap.exists()) {
-                setProducto({ id: docSnap.id, ...docSnap.data() })
-            } else {
-                setError("El producto no existe")
+            try {
+                const docRef = doc(db, "productos", id)
+                const docSnap = await getDoc(docRef)
+
+                if (docSnap.exists()) {
+                    setProducto({ id: docSnap.id, ...docSnap.data() })
+                } else {
+                    setError("El producto no existe")
+                }
+            } catch (error) {
+                console.error("Error al obtener producto:", error)
+                setError("Error al cargar el producto")
+            } finally {
+                setCargando(false)
             }
-        } catch (error) {
-            console.error("Error al obtener producto:", error)
-            setError("Error al cargar el producto")
-        } finally {
-            setCargando(false)
         }
-    }
 
-    obtenerProducto()
-  }, [id])
+        obtenerProducto()
+    }, [id])
 
     if(cargando) {
-        return <p>Cargando...</p>
+        return <p className={style.mensajeEstado}>Cargando producto...</p>
     }
+
     if(error) {
-        return <p>Error: {error}</p>
+        return (
+            <div className={style.mensajeEstado}>
+                <p>{error}</p>
+                <Link to="/productos" className={style.volver}>
+                    <FaArrowLeft /> Volver a productos
+                </Link>
+            </div>
+        )
     }
+
     if (!producto) {
-        return <p>Producto no encontrado.</p>
+        return <p className={style.mensajeEstado}>Producto no encontrado.</p>
     }
 
     return(
-        <div>
-            <img src= {producto.imagen} alt= {producto.nombre} width= "300px"/>
-            <h2>{producto.nombre}</h2>
-            <h3>{producto.precio}</h3>
-            <p>{producto.descripcion}</p>
-            <BotonCarrito producto={producto}/>
-            <Link to= "/productos">
-                Volver
+        <div className={style.paginaDetalle}>
+
+            <Link to="/productos" className={style.volver}>
+                <FaArrowLeft /> Volver a productos
             </Link>
+
+            <section className={style.contenedorDetalle}>
+
+                <div className={style.contenedorImagen}>
+                    <img
+                        src={producto.imagen}
+                        alt={producto.nombre}
+                        className={style.imagen}
+                    />
+                </div>
+
+                <div className={style.infoProducto}>
+                    <h1>{producto.nombre}</h1>
+
+                    <p className={style.precio}>
+                        AR$ {producto.precio}
+                    </p>
+
+                    <div className={style.separador}></div>
+
+                    <h3>Descripción</h3>
+
+                    <p className={style.descripcion}>
+                        {producto.descripcion}
+                    </p>
+
+                    <div className={style.acciones}>
+                        <BotonCarrito producto={producto} grande/>
+                    </div>
+                </div>
+
+            </section>
         </div>
     )
 }

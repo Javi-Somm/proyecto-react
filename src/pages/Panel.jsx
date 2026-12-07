@@ -4,7 +4,7 @@ import { collection, getDocs, deleteDoc, doc } from 'firebase/firestore'
 import FormProductoContainer from '../components/items/FormProductoContainer'
 import Paginacion from '../components/Paginacion'
 import { usePaginacion } from '../hooks/usePaginacion'
-import styles from './panel.module.css'
+import styles from './Panel.module.css'
 
 const Panel = () => {
     const [productos, setProductos] = useState([])
@@ -165,11 +165,19 @@ const Panel = () => {
                                                 />
                                             </td>
 
-                                            <td><strong>{prod.nombre}</strong></td>
-                                            <td>{prod.categoria || '-'}</td>
-                                            <td>${prod.precio}</td>
+                                            <td data-label="Nombre">
+                                                <strong>{prod.nombre}</strong>
+                                            </td>
 
-                                            <td style={{ textAlign: 'right' }}>
+                                            <td data-label="Categoría">
+                                                {prod.categoria || '-'}
+                                            </td>
+
+                                            <td data-label="Precio">
+                                                ${prod.precio}
+                                            </td>
+
+                                            <td data-label="Acciones" style={{ textAlign: 'right' }}>
                                                 <button
                                                     className={styles.btnOutline}
                                                     onClick={() => abrirModalEditar(prod)}

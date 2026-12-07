@@ -1,15 +1,45 @@
-.botonAgregar{
+
+.botonAgregar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
     border: none;
+    border-radius: 50%;
+
     background: transparent;
-    cursor: pointer;
+    color: var(--color-black);
+
     font-size: 1.5rem;
+    cursor: pointer;
+
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.botonAgregar:hover:not(:disabled) {
+    color: var(--color-saddlebrown);
+    transform: scale(1.1);
 }
 
 .botonAgregado {
     color: limegreen;
 }
 
+.botonAgregado:hover:not(:disabled) {
+    color: green;
+}
+
 .botonAgregar:disabled {
     cursor: not-allowed;
     opacity: 0.6;
+}
+
+.botonGrande {
+    font-size: 3rem;
+    padding: 10px;
+}
+
+.botonGrande:hover:not(:disabled) {
+    transform: scale(1.1);
 }

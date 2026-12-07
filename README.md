@@ -1,117 +1,110 @@
-Tienda de Antigüedades
+# Tienda de Antigüedades
 
-Aplicación web de comercio electrónico desarrollada con React como proyecto final del curso de Front-End. La tienda permite explorar un catálogo de antigüedades, consultar detalles de productos, realizar búsquedas, filtrar por categorías y gestionar un carrito de compras.
+Aplicación web de comercio electrónico desarrollada con React como proyecto final del curso de Front-End.
 
-Tecnologías utilizadas
+La tienda permite explorar un catálogo de antigüedades, consultar detalles de productos, realizar búsquedas, filtrar por categorías y gestionar un carrito de compras.
 
-React 19: desarrollo de la interfaz.
+**Sitio web:** https://talentotech-react-sommer.netlify.app/
 
-Vite: entorno de desarrollo y compilación.
+## Tecnologías utilizadas
 
-JavaScript: lógica de la aplicación.
+- **React 19:** desarrollo de la interfaz.
+- **Vite:** entorno de desarrollo y compilación.
+- **JavaScript:** lógica de la aplicación.
+- **React Router DOM:** navegación entre páginas.
+- **Firebase Authentication:** registro e inicio de sesión.
+- **Cloud Firestore:** almacenamiento de productos, usuarios y contactos.
+- **CSS Modules y CSS:** estilos de los componentes.
+- **ImgBB:** alojamiento de imágenes de productos.
 
-React Router DOM: navegación entre páginas.
+## Funcionalidades
 
-Firebase Authentication: registro e inicio de sesión.
+### Catálogo de productos
 
-Cloud Firestore: almacenamiento de productos, usuarios y contactos.
+- Visualización de productos almacenados en Firestore.
+- Consulta del detalle individual de cada producto.
+- Búsqueda de productos por nombre.
+- Filtrado por categorías.
+- Paginación de resultados.
 
-CSS Modules y CSS: estilos de los componentes.
+### Carrito de compras
 
-ImgBB: alojamiento de imágenes de productos.
+- Agregar productos al carrito.
+- Incrementar y decrementar cantidades.
+- Eliminar productos.
+- Vaciar el carrito.
+- Calcular el importe total.
 
-Funcionalidades
+### Usuarios y autenticación
 
-Catálogo de productos
+- Registro de nuevos usuarios.
+- Inicio y cierre de sesión.
+- Autenticación mediante Firebase.
+- Diferenciación de roles de usuario y administrador.
 
-Visualización de productos almacenados en Firestore.
+### Panel de administración
 
-Consulta del detalle individual de cada producto.
+- Acceso restringido a usuarios con rol de administrador.
+- Alta de productos.
+- Edición de productos existentes.
+- Eliminación de productos.
+- Carga de imágenes mediante ImgBB.
 
-Búsqueda de productos por nombre.
+### Sección Nosotros
 
-Filtrado por categorías.
+- Visualización de información de contacto almacenada en Firestore.
 
-Paginación de resultados.
-
-Carrito de compras
-
-Agregar productos al carrito.
-
-Incrementar y decrementar cantidades.
-
-Eliminar productos.
-
-Vaciar el carrito.
-
-Calcular el importe total.
-
-Usuarios y autenticación
-
-Registro de nuevos usuarios.
-
-Inicio y cierre de sesión.
-
-Autenticación mediante Firebase.
-
-Diferenciación de roles de usuario y administrador.
-
-Panel de administración
-
-Acceso restringido a usuarios con rol de administrador.
-
-Alta de productos.
-
-Edición de productos existentes.
-
-Eliminación de productos.
-
-Carga de imágenes mediante ImgBB.
-
-Sección Nosotros
-
-Visualización de información de contacto almacenada en Firestore.
-
-Requisitos previos
+## Requisitos previos
 
 Para ejecutar el proyecto localmente se necesita:
 
-Node.js
+- Node.js.
+- pnpm.
+- Una cuenta y un proyecto configurado en Firebase.
+- Una cuenta y una API Key de ImgBB.
 
-pnpm
-
-Una cuenta y un proyecto configurado en Firebase.
-
-Una cuenta y una API Key de ImgBB.
-
-Instalación
+## Instalación
 
 Clonar el repositorio:
 
-git clone URL_DEL_REPOSITORIO
+```bash
+git clone https://github.com/Javi-Somm/proyecto-react.git
+```
 
 Ingresar a la carpeta del proyecto:
 
-cd NOMBRE_DEL_PROYECTO
+```bash
+cd proyecto-react
+```
 
 Instalar las dependencias:
 
+```bash
 pnpm install
+```
 
-Crear un archivo .env en la raíz del proyecto, tomando como referencia .env.example.
+Crear un archivo `.env.local` en la raíz del proyecto, tomando como referencia `.env.example`.
 
 Completar las variables de entorno con los datos correspondientes de Firebase e ImgBB.
 
 Iniciar el servidor de desarrollo:
 
+```bash
 pnpm run dev
+```
 
-En Windows PowerShell, si es necesario, se pueden utilizar los comandos pnpm.cmd install y pnpm.cmd run dev.
+En Windows PowerShell, si es necesario, se pueden utilizar los comandos:
 
-Variables de entorno
+```powershell
+pnpm.cmd install
+pnpm.cmd run dev
+```
+
+## Variables de entorno
 
 El proyecto utiliza las siguientes variables:
 
+```env
 VITE_FIREBASE_API_KEY=
 VITE_FIREBASE_AUTH_DOMAIN=
 VITE_FIREBASE_PROJECT_ID=
@@ -119,51 +112,63 @@ VITE_FIREBASE_STORAGE_BUCKET=
 VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
 VITE_IMGBB_API_KEY=
+```
 
 Los valores deben obtenerse desde las respectivas configuraciones de Firebase e ImgBB.
 
-El archivo .env no debe subirse al repositorio. Se incluye .env.example como referencia para configurar el proyecto en otro equipo.
+El archivo `.env.local` no debe subirse al repositorio. Se incluye `.env.example` como referencia para configurar el proyecto en otro equipo.
 
-Importante: las variables con prefijo VITE_ quedan incorporadas al código del navegador durante la compilación. No deben considerarse secretos privados. La seguridad de Firebase debe garantizarse mediante reglas de Firestore y los permisos correspondientes.
+**Importante:** las variables con prefijo `VITE_` quedan incorporadas al código del navegador durante la compilación. No deben considerarse secretos privados. La seguridad de Firebase debe garantizarse mediante reglas de Firestore y los permisos correspondientes.
 
-Base de datos
+## Base de datos
 
 El proyecto utiliza Cloud Firestore para almacenar la información de la aplicación.
 
 Colecciones principales:
 
-productos: información del catálogo.
-
-usuarios: información y roles de los usuarios.
-
-nosotros: información de contacto.
+- `productos`: información del catálogo.
+- `usuarios`: información y roles de los usuarios.
+- `nosotros`: información de contacto.
 
 La configuración de Firebase y las reglas de seguridad deben estar correctamente establecidas para que la aplicación funcione.
 
-Compilación
+Para utilizar Firebase Authentication desde el sitio desplegado, el dominio de Netlify debe estar incluido entre los dominios autorizados de Firebase.
+
+## Compilación
 
 Para generar la versión de producción:
 
+```bash
 pnpm run build
+```
 
 Para probar localmente la versión compilada:
 
+```bash
 pnpm run preview
+```
 
-Los archivos generados se encuentran en la carpeta dist.
+Los archivos generados se encuentran en la carpeta `dist`.
 
-Despliegue
+## Despliegue
 
-El proyecto está preparado para su despliegue en Netlify.
+El proyecto está desplegado en **Netlify** y conectado al repositorio de GitHub.
 
-Se deben configurar las variables de entorno necesarias en el panel de Netlify y utilizar:
+**Sitio publicado:** https://talentotech-react-sommer.netlify.app/
 
-Build command: pnpm run build
+Configuración de compilación:
 
-Publish directory: dist
+- **Branch:** `main`
+- **Build command:** `pnpm run build`
+- **Publish directory:** `dist`
 
-También debe configurarse la redirección de rutas para que React Router funcione correctamente al acceder directamente a las páginas internas.
+Las variables de entorno necesarias deben configurarse desde el panel de Netlify.
 
-Autor
+El despliegue incluye el archivo `public/_redirects`, necesario para que React Router gestione correctamente las rutas internas al acceder directamente a las páginas o actualizar el navegador.
 
-Proyecto desarrollado como trabajo práctico del curso de Front-End.
+Los cambios enviados a la rama `main` de GitHub se despliegan automáticamente mediante Netlify.
+
+## Autor
+
+Proyecto desarrollado como trabajo práctico del curso de Front-End React de Talento Tech.
+Javier Sommer.

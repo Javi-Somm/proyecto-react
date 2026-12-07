@@ -1,0 +1,49 @@
+.paginaNosotros {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.encabezado h1 {
+    margin-bottom: 1rem;
+    color: var(--color-chocolate);
+    font-size: 2rem;
+}
+
+.encabezado p {
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.directorio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2rem;
+    justify-items: center;
+}
+
+.mensajeEstado {
+    padding: 3rem 1rem;
+    text-align: center;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .encabezado {
+        margin-bottom: 2rem;
+    }
+
+    .encabezado h1 {
+        font-size: 1.6rem;
+    }
+
+    .directorio {
+        gap: 1.5rem;
+    }
+}

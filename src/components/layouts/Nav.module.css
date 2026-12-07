@@ -11,16 +11,22 @@
 }
 
 .menuDesplegable {
-    display: none !important;
+    display: none;
     position: absolute;
     top: 100%;
     left: 0;
+
     min-width: 180px;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 0 !important;
-    background-color: chocolate;
-    border: 1px solid black;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    background-color: var(--color-chocolate);
+    border: 1px solid var(--color-black);
     z-index: 10;
 }
 
@@ -35,11 +41,106 @@
 }
 
 .menuDesplegable a:hover {
-    background-color: saddlebrown;
+    background-color: var(--color-saddlebrown);
     color: white;
 }
 
 .itemDesplegable:hover .menuDesplegable,
 .itemDesplegable:focus-within .menuDesplegable {
-    display: flex !important;
+    display: flex;
 }
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.buscador {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.inputBusqueda {
+    width: 170px;
+    padding: 7px 10px;
+
+    box-sizing: border-box;
+
+    border: 1px solid var(--color-black);
+    border-radius: 5px;
+
+    background-color: var(--color-antiquewhite);
+    color: var(--color-black);
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    transition: outline 0.2s ease;
+}
+
+.inputBusqueda:focus {
+    outline: 2px solid var(--color-saddlebrown);
+    outline-offset: 2px;
+}
+
+.botonLimpiar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 25px;
+
+    border: none;
+    border-radius: 50%;
+
+    background-color: var(--color-saddlebrown);
+    color: white;
+
+    font-size: 0.8rem;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.botonLimpiar:hover {
+    background-color: var(--color-black);
+    color: white;
+}
+
+.botonLogout {
+    padding: 7px 10px;
+
+    border: 1px solid var(--color-black);
+    border-radius: 5px;
+
+    background-color: var(--color-saddlebrown);
+    color: white;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.botonLogout:hover {
+    background-color: var(--color-antiquewhite);
+    color: var(--color-black);
+}
+
+@media (max-width: 600px) {
+    .menuDesplegable {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .usuario {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+}
+

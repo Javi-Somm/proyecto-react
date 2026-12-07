@@ -14,10 +14,12 @@
 }
 
 .sectionHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .sectionTitle {
@@ -119,14 +121,16 @@
 
 .modalOverlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+
+  padding: 1rem;
+  box-sizing: border-box;
+
   background-color: rgba(0, 0, 0, 0.55);
   display: flex;
   justify-content: center;
   align-items: center;
+
   z-index: 1000;
   backdrop-filter: blur(2px);
 }
@@ -136,10 +140,14 @@
   padding: 2rem;
   border: 1px solid var(--color-black);
   border-radius: 8px;
-  width: 90%;
+
+  width: 100%;
   max-width: 550px;
+  box-sizing: border-box;
+
   max-height: 90vh;
   overflow-y: auto;
+
   position: relative;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
@@ -197,5 +205,107 @@
   to {
     transform: translateY(0);
     opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btnPrimary {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .modalContent {
+    padding: 1.25rem;
+    max-height: 95vh;
+  }
+
+  .modalHeader {
+    gap: 1rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .tableContainer {
+    overflow-x: visible;
+    border: none;
+    background: transparent;
+  }
+
+  .table {
+    display: block;
+    width: 100%;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    gap: 0.35rem 0.75rem;
+    padding: 0.75rem;
+    background-color: var(--color-beige);
+    border: 1px solid var(--color-saddlebrown);
+    border-radius: 6px;
+  }
+
+  .table td {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.15rem 0;
+    border: none;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .table td:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .table td:nth-child(n + 2) {
+    grid-column: 2;
+  }
+
+  .table td[data-label]::before {
+    content: attr(data-label) ":";
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .productImg {
+    width: 55px;
+    height: 55px;
+  }
+
+  .table td:last-child {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btnOutline,
+  .btnDanger {
+    margin: 0;
+    padding: 0.4rem 0.6rem;
   }
 }
